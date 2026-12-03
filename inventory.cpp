@@ -89,7 +89,7 @@ void printHelp() {
         "Available commands:\n"
         "  ADD <item> <quantity> <price>   Add/restock items\n"
         "  SELL <item> <quantity>          Sell items\n"
-        "  LISt                            Show current inventory\n"
+        "  LIST                            Show current inventory\n"
         "  HELP                            Show this help message\n"
         "  QUIT / EXIT                     Exit the program\n";
 }
