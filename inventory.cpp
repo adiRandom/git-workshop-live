@@ -105,6 +105,7 @@ void printHelp() {
         "Available commands:\n"
         "  ADD <item> <quantity> <price>   Add/restock items\n"
         "  SELL <item> <quantity>          Sell items\n"
+        "  UPDATEPRIC <item> <price>      Update the price of an item\n"
         "  LISt                            Show current inventory\n"
         "  HELP                            Show this help message\n"
         "  QUIT / EXIT                     Exit the program\n";
@@ -146,6 +147,14 @@ int main() {
             }
         } else if (command == "LIST") {
             inventory.list();
+        } else if (command == "UPDATEPRICE") {
+            std::string name;
+            double price;
+            if (iss >> name >> price) {
+                inventory.updatePrice(name, price);
+            } else {
+                std::cout << "Usage: UPDATEPRICE <item> <price>\n";
+            }
         } else if (command == "HELP") {
             printHelp();
         } else if (command == "QUIT" || command == "EXIT") {
