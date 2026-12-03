@@ -31,7 +31,6 @@ public:
                       << quantity << " units @ $" << price << " each.\n";
         } else {
             it->second.quantity += quantity;
-            it->second.price = price; // update price on restock
             std::cout << "Restocked \"" << name << "\": now "
                       << it->second.quantity << " units.\n";
         }
