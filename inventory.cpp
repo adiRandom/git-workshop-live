@@ -19,7 +19,6 @@ struct Item {
 class Inventory {
 public:
     void add(const std::string& name, int quantity, double price) {
-        throw "APP CRASH!";
         if (quantity <= 0) {
             std::cout << "Error: quantity must be positive.\n";
             return;
