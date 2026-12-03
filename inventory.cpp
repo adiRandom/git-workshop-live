@@ -61,6 +61,23 @@ public:
                   << std::fixed << std::setprecision(2) << total << ".\n";
     }
 
+    void updatePrice(const std::string& name, double price) {
+        if (price < 0) {
+            std::cout << "Error: price cannot be negative.\n";
+            return;
+        }
+
+        auto it = stock.find(name);
+        if (it == stock.end()) {
+            std::cout << "Error: item \"" << name << "\" not found in inventory.\n";
+            return;
+        }
+
+        it->second.price = price;
+        std::cout << "Updated price of \"" << name << "\" to $"
+                  << std::fixed << std::setprecision(2) << price << ".\n";
+    }
+
     void list() const {
         if (stock.empty()) {
             std::cout << "Inventory is empty.\n";
